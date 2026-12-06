@@ -1,0 +1,25 @@
+node_modules
+dist
+out
+.DS_Store
+*.local
+node_modules
+.pnpm-store
+dist
+out
+.eslintcache
+*.log
+.env
+.claude/*
+.tanstack
+
+# Rust / Tauri build output
+target
+apps/tauri/src-tauri/gen
+
+# Nix build output
+result
+result-*
+
+# Local review notes are not part of the published project documentation.
+.local-notes/

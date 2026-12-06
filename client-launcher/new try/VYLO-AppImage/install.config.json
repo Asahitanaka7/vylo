@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "project_name": "vlyo",
+  "github_repo": "officialshinobirealms-png/VYLO",
+  "manifest_url": "",
+  "pubkey": "",
+  "macos_bundle_name": "VYLO",
+  "deb_package_name": "vlyo",
+  "rpm_package_name": "vlyo",
+  "install_dir": "$HOME/.local/bin",
+  "install_url": ""
+}

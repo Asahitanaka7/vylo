@@ -1,0 +1,305 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * VYLO in-game UI design system.
+ * Warm near-black base, glass panels, and the sunset brand gradient
+ * (orange -> pink -> violet) taken from the VYLO website.
+ */
+
+/* Product Sans — the same font files the mod bundles (assets/system/font). Used for every text style. */
+@font-face {
+  font-family: "Product Sans";
+  src: url("/__l5e/assets-v1/eda92fc7-f04b-45a0-a5e2-977fdeaa0ad0/product_sans_regular.ttf") format("truetype");
+  font-weight: 100 449;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Product Sans";
+  src: url("/__l5e/assets-v1/26703a0d-25f5-4c48-964d-09f6363d2788/product_sans_medium.ttf") format("truetype");
+  font-weight: 450 649;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Product Sans";
+  src: url("/__l5e/assets-v1/3de98399-19fa-4a09-bedf-ef37e903ccc1/product_sans_bold.ttf") format("truetype");
+  font-weight: 650 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --font-sans: "Product Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Product Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Product Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --radius-3xl: calc(var(--radius) + 18px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+  --color-glass-border: var(--glass-border);
+  --color-brand-1: var(--brand-1);
+  --color-brand-2: var(--brand-2);
+  --color-brand-3: var(--brand-3);
+  --color-success: var(--success);
+  --color-gold: var(--gold);
+}
+
+:root {
+  --radius: 14px;
+
+  --background: oklch(0.12 0.014 330);
+  --foreground: oklch(0.97 0.008 60);
+  --card: oklch(0.16 0.018 325);
+  --card-foreground: oklch(0.97 0.008 60);
+  --popover: oklch(0.16 0.018 325);
+  --popover-foreground: oklch(0.97 0.008 60);
+  --primary: oklch(0.69 0.2 8);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.21 0.02 320);
+  --secondary-foreground: oklch(0.95 0.01 60);
+  --muted: oklch(0.2 0.016 320);
+  --muted-foreground: oklch(0.7 0.02 320);
+  --accent: oklch(0.24 0.03 320);
+  --accent-foreground: oklch(0.97 0.008 60);
+  --destructive: oklch(0.63 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.69 0.2 8);
+
+  --glass: oklch(0.14 0.018 325 / 0.62);
+  --glass-strong: oklch(0.13 0.016 325 / 0.86);
+  --glass-border: oklch(1 0 0 / 10%);
+  --brand-1: oklch(0.79 0.15 62);
+  --brand-2: oklch(0.69 0.2 8);
+  --brand-3: oklch(0.63 0.2 305);
+  --success: oklch(0.78 0.17 150);
+  --gold: oklch(0.84 0.15 85);
+
+  --gradient-brand: linear-gradient(
+    95deg,
+    var(--brand-1) 0%,
+    var(--brand-2) 55%,
+    var(--brand-3) 100%
+  );
+  --gradient-cta: linear-gradient(100deg, var(--brand-1) 0%, var(--brand-2) 100%);
+  --gradient-scrim: linear-gradient(
+    90deg,
+    oklch(0.1 0.014 330 / 0.92) 0%,
+    oklch(0.1 0.014 330 / 0.55) 45%,
+    oklch(0.1 0.014 330 / 0.25) 100%
+  );
+  --shadow-glow: 0 10px 40px -10px color-mix(in oklab, var(--brand-2) 65%, transparent);
+  --shadow-panel: 0 30px 80px -30px oklch(0 0 0 / 0.8);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Theme 2 — Lavender Night. Gradients above re-resolve from these tokens. */
+:root.theme-lavender {
+  --background: oklch(0.147 0.03 292.5);
+  --foreground: oklch(0.969 0.016 293.8);
+  --card: oklch(0.189 0.046 291.4);
+  --card-foreground: oklch(0.969 0.016 293.8);
+  --popover: oklch(0.189 0.046 291.4);
+  --popover-foreground: oklch(0.969 0.016 293.8);
+  --primary: oklch(0.606 0.219 292.7);
+  --secondary: oklch(0.218 0.059 289.5);
+  --secondary-foreground: oklch(0.969 0.016 293.8);
+  --muted: oklch(0.218 0.059 289.5);
+  --muted-foreground: oklch(0.772 0.057 295.3);
+  --accent: oklch(0.301 0.089 289);
+  --accent-foreground: oklch(0.969 0.016 293.8);
+  --ring: oklch(0.722 0.177 305.5);
+
+  --glass: oklch(0.17 0.04 291 / 0.6);
+  --glass-strong: oklch(0.16 0.035 291 / 0.86);
+  --glass-border: oklch(0.9 0.05 300 / 12%);
+  --brand-1: oklch(0.606 0.219 292.7);
+  --brand-2: oklch(0.722 0.177 305.5);
+  --brand-3: oklch(0.833 0.132 321.4);
+
+  --gradient-scrim: linear-gradient(
+    90deg,
+    oklch(0.12 0.03 292 / 0.9) 0%,
+    oklch(0.12 0.03 292 / 0.5) 45%,
+    oklch(0.12 0.03 292 / 0.2) 100%
+  );
+  --shadow-glow: 0 10px 40px -10px color-mix(in oklab, var(--brand-1) 75%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+@utility glass-strong {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  box-shadow: var(--shadow-panel);
+}
+
+@utility text-gradient-brand {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-cta {
+  background: var(--gradient-cta);
+}
+
+@utility bg-gradient-brand {
+  background: var(--gradient-brand);
+}
+
+@utility bg-scrim {
+  background: var(--gradient-scrim);
+}
+
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* Gradient hairline border for "active" cards */
+@utility ring-gradient {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--gradient-brand);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+@utility grain {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+@keyframes vylo-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vylo-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+  }
+}
+
+@keyframes vylo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vylo-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@utility animate-fade-up {
+  animation: vylo-fade-up 0.7s var(--ease-out) both;
+}
+@utility animate-drift {
+  animation: vylo-drift 18s ease-in-out infinite;
+}
+@utility animate-float {
+  animation: vylo-float 5s ease-in-out infinite;
+}
+@utility animate-soft-pulse {
+  animation: vylo-pulse 2s ease-in-out infinite;
+}

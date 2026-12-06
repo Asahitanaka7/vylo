@@ -1,0 +1,44 @@
+<svg width="960" height="500" viewBox="0 0 960 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="480" y1="0" x2="480" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24343C"/>
+      <stop offset=".52" stop-color="#71817C"/>
+      <stop offset="1" stop-color="#C89A74"/>
+    </linearGradient>
+    <radialGradient id="sunlight" cx="0" cy="0" r="1" gradientTransform="matrix(-180 201 -273 -244 756 174)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9C395" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#E9C395" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="575" y1="338" x2="575" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#586B6A"/>
+      <stop offset="1" stop-color="#293A3F"/>
+    </linearGradient>
+    <linearGradient id="land" x1="482" y1="286" x2="482" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#819174"/>
+      <stop offset="1" stop-color="#34433F"/>
+    </linearGradient>
+    <pattern id="texture" width="42" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 35.5H42M41.5 0V36" stroke="#E3D8C1" stroke-opacity=".075"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="500" fill="url(#sky)"/>
+  <rect width="960" height="500" fill="url(#sunlight)"/>
+  <g fill="#F2E6D0" fill-opacity=".58">
+    <circle cx="92" cy="74" r="1"/><circle cx="227" cy="113" r="1.2"/>
+    <circle cx="358" cy="57" r=".9"/><circle cx="526" cy="90" r="1"/>
+    <circle cx="879" cy="67" r="1.1"/><circle cx="922" cy="154" r=".9"/>
+    <circle cx="642" cy="55" r=".8"/>
+  </g>
+  <circle cx="742" cy="151" r="49" fill="#E8C69B"/>
+  <circle cx="742" cy="151" r="65" stroke="#F0D8B8" stroke-opacity=".14"/>
+  <path d="m0 275 107-78 70 50 99-92 86 82 96-60 92 77 103-71 85 60 79-47 143 84v106H0V275Z" fill="#56686A"/>
+  <path d="m0 328 116-73 63 36 102-94 94 90 89-49 90 65 93-89 95 59 78-48 140 78v103H0V328Z" fill="#82907E"/>
+  <path d="m0 328 116-73 63 36 102-94 94 90 89-49 90 65 93-89 95 59 78-48 140 78v24H0v-24Z" fill="#B7A27E" fill-opacity=".42"/>
+  <path d="M0 354c108-16 206 13 304-1 102-14 186-22 274 3 100 28 209 23 382-12v156H0V354Z" fill="url(#water)"/>
+  <path d="M391 383c42 2 76 9 111 6m-260 23c37-5 68-5 101-1m260 19c48-6 90-7 130-2m-440 28c51-5 90-4 130 1m251-40c43-5 71-4 106 0" stroke="#D9C6A7" stroke-opacity=".24" stroke-width="2"/>
+  <path d="M0 367h137v-22h38v-35h39v-28h40v36h40v24h43v45h39v31h63v-34h38v-39h38v-31h39v-33h36v40h43v25h54v-20h37v-32h33v34h52v112H0V367Z" fill="url(#land)"/>
+  <path d="M0 367h137v-22h38v-35h39v-28h40v36h40v24h43v45h39v31h63v-34h38v-39h38v-31h39v-33h36v40h43v25h54v-20h37v-32h33v34h52v112H0V367Z" fill="url(#texture)"/>
+  <path d="M164 341v-38h21v-24h25v37h-11v25h-35Zm84-24v-29h24v-32h31v43h-16v18h-39Zm338 5v-31h25v-38h33v36h-15v33h-43Zm143-25v-26h22v-31h26v42h-16v15h-32Z" fill="#485A50"/>
+  <path d="M172 341h177m248 3h158m45-4h160" stroke="#D8C196" stroke-opacity=".38" stroke-width="3"/>
+  <path d="M710 368h94v-4h57v4h99" stroke="#E0D0B7" stroke-opacity=".16"/>
+</svg>

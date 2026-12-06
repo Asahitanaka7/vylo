@@ -1,0 +1,43 @@
+{
+  "format": "ARGB hex 0xAARRGGBB",
+  "themes": {
+    "sunset": {
+      "name": "Sunset",
+      "background": "0xFF080408",
+      "card": "0x99110B12",
+      "muted": "0xFF19141B",
+      "accent": "0xFF261B28",
+      "glass": "0x9E0D070D",
+      "glassStrong": "0xDB0A060B",
+      "border": "0x1AFFFFFF",
+      "text": "0xFFF9F4F0",
+      "textMuted": "0xFFA49BA6",
+      "brand1": "0xFFFEA247",
+      "brand2": "0xFFFC5884",
+      "brand3": "0xFFA661E8",
+      "glow": "0xA6FC5884",
+      "success": "0xFF56D57B",
+      "gold": "0xFFF7C243",
+      "destructive": "0xFFE5484D"
+    },
+    "lavender": {
+      "name": "Lavender Night",
+      "background": "0xFF0B0816",
+      "card": "0x99140F26",
+      "muted": "0xFF1A1433",
+      "accent": "0xFF2E2457",
+      "glass": "0x99110C22",
+      "glassStrong": "0xDB0F0B1F",
+      "border": "0x1FE5DAFF",
+      "text": "0xFFF5F3FF",
+      "textMuted": "0xFFB7AED6",
+      "brand1": "0xFF8B5CF6",
+      "brand2": "0xFFC084FC",
+      "brand3": "0xFFF0ABFC",
+      "glow": "0xBF8B5CF6",
+      "success": "0xFF56D57B",
+      "gold": "0xFFF7C243",
+      "destructive": "0xFFE5484D"
+    }
+  }
+}

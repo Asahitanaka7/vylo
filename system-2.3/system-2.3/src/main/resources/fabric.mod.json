@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "vylo",
+  "version": "${version}",
+  "name": "Vylo",
+  "description": "Client-side Fabric mod for Minecraft 1.21.11.",
+  "authors": [
+    "DLindustries and contributors"
+  ],
+  "contact": {
+    "sources": "https://github.com/daduncs/system"
+  },
+  "license": "GPL-3.0-or-later",
+  "custom": {
+    "vylo:version": "${version}"
+  },
+  "icon": "assets/vylo/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "dlindustries.uk.daduncs.Main"
+    ]
+  },
+  "mixins": [
+    "client.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "1.21.11"
+  },
+  "recommends": {
+    "sodium": "*"
+  },
+  "breaks": {
+    "slight-gui-modifications": "*",
+    "vulkanmod": "*"
+  }
+}

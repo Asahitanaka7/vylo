@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "marlowcrystal",
+  "version": "1.1.0",
+  "name": "Marlow's Crystal Optimizer",
+  "description": "Optimization that fixes waiting on the server after crystal break before end crystal entities are cleaned.",
+  "authors": [
+    "Bram",
+    "Marlow"
+  ],
+  "contact": {
+    "homepage": "https://discord.gg/eXjubYcgyG",
+    "issues": "https://discord.gg/eXjubYcgyG",
+    "sources": "https://discord.gg/eXjubYcgyG"
+  },
+  "license": "MIT",
+  "icon": "assets/system/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "com.vylo.client.Main"
+    ]
+  },
+  "mixins": [
+    "client.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "1.21.11"
+  },
+  "recommends": {
+    "sodium": "*"
+  },
+  "breaks": {
+    "slight-gui-modifications": "*",
+    "vulkanmod": "*"
+  }
+}

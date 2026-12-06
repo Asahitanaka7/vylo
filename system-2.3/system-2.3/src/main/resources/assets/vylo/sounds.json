@@ -1,0 +1,12 @@
+{
+  "click": { "sounds": [ { "name": "vylo:click", "stream": false } ] },
+  "hover": { "sounds": [ { "name": "vylo:hover", "stream": false } ] },
+  "toggle": { "sounds": [ { "name": "vylo:toggle", "stream": false } ] },
+  "collapse": { "sounds": [ { "name": "vylo:collapse", "stream": false } ] },
+  "scroll": { "sounds": [ { "name": "vylo:scroll", "stream": false } ] },
+  "keypress": { "sounds": [ { "name": "vylo:keypress", "stream": false } ] },
+  "type": { "sounds": [ { "name": "vylo:type", "stream": false } ] },
+  "close": { "sounds": [ { "name": "vylo:close", "stream": false } ] },
+  "open": { "sounds": [ { "name": "vylo:open", "stream": false } ] },
+  "close_quick": { "sounds": [ { "name": "vylo:close_quick", "stream": false } ] }
+}

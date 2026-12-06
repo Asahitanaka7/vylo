@@ -1,0 +1,44 @@
+[
+  {
+    "capability": "code",
+    "source": "code archive (Lovable TanStack project)",
+    "outcome": "migrate",
+    "status": "done",
+    "next_action": "none"
+  },
+  {
+    "capability": "schema/records",
+    "source": "none (frontend-only sample data)",
+    "outcome": "not applicable",
+    "status": "accepted",
+    "next_action": "user explicitly excluded backend in this phase"
+  },
+  {
+    "capability": "auth identities",
+    "source": "none",
+    "outcome": "not applicable",
+    "status": "accepted",
+    "next_action": "user explicitly excluded authentication in this phase"
+  },
+  {
+    "capability": "uploaded assets (logo, font)",
+    "source": "original project storage",
+    "outcome": "re-hosted",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "external providers / secrets",
+    "source": "none detected",
+    "outcome": "not applicable",
+    "status": "accepted",
+    "next_action": "none"
+  },
+  {
+    "capability": "verification",
+    "source": "all 30 admin modules",
+    "outcome": "verified in preview",
+    "status": "verified",
+    "next_action": "none \u2014 each page opened without errors at desktop and phone sizes; create-user flow updated users, audit log and dashboard"
+  }
+]

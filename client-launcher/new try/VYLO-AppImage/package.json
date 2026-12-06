@@ -1,0 +1,21 @@
+{
+  "name": "refract",
+  "version": "1.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @refract/tauri-poc dev",
+    "build": "pnpm --filter @refract/tauri-poc build",
+    "lint": "eslint apps/renderer/src/renderer apps/renderer/tests apps/tauri/*.ts packages --ext .ts,.tsx",
+    "check:contracts": "node scripts/check-contracts.mjs",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.71.1",
+    "@typescript-eslint/parser": "^8.71.1",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.34.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.9.10",
+    "typescript": "^5.9.3"
+  }
+}

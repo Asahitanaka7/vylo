@@ -1,0 +1,130 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = "vylo-client-v4"
+}
+
+repositories {
+    // Add repositories to retrieve artifacts from in here.
+    // Sodium's config API (optional at runtime) - used by the client's
+    // VYLO-styled Video Settings screen.
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+    }
+}
+
+configurations {
+    shadow
+}
+
+dependencies {
+    // To change the versions see the gradle.properties file
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    // Sodium + Iris + Sodium Extra, bundled into the client jar as nested mods
+    // so VYLO's Video Settings screen works without installing them separately.
+    // These are the user's own legally-obtained jars from `lib/` (Minecraft
+    // 1.21.11, matching the client). They are compiled against here and nested
+    // into the jar by the `jar` task below (Loom's `include` needs a module
+    // component, which plain files are not).
+    // Versions are pinned to a set that Fabric API 0.141.x accepts: Sodium
+    // 0.8.14 is the first 1.21.11 build that ships the Fabric Renderer API
+    // provider (SodiumProvider -> Renderer.register), Sodium Extra 0.9.5 is
+    // built against exactly that Sodium, and Iris 1.10.8 targets Sodium 0.8.x.
+    // Older Sodium builds (0.8.0) still declare
+    // "fabric-renderer-api-v1:contains_renderer", which disables Indigo while
+    // registering nothing, so the first moving block render crashed the client.
+    modImplementation files("lib/sodium-fabric-0.8.14+mc1.21.11.jar")
+    modImplementation files("lib/sodium-extra-fabric-0.9.4+mc1.21.11.jar")
+    modImplementation files("lib/iris-fabric-1.10.8+mc1.21.11.jar")
+
+    // Lithium ships inside the client too, so a VYLO install needs no separate
+    // optimisation mod. It exposes no API this client compiles against, so it
+    // is only nested into the jar by the `jar` task below.
+
+    compileOnly files("lib/annotations-1.0.6.jar")
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "minecraft_version", project.minecraft_version
+    inputs.property "loader_version", project.loader_version
+    filteringCharset "UTF-8"
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version,
+                "minecraft_version": project.minecraft_version,
+                "loader_version": project.loader_version
+    }
+}
+
+def targetJavaVersion = 21
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = "UTF-8"
+    if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible()) {
+        it.options.release.set(targetJavaVersion)
+    }
+}
+
+java {
+    def javaVersion = JavaVersion.toVersion(targetJavaVersion)
+    if (JavaVersion.current() < javaVersion) {
+        toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    }
+    withSourcesJar()
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+
+    // Include JARs from lib/ directory in the final JAR
+    from {
+        configurations.shadow.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+
+    // Nest bundled mods as Fabric jar-in-jar mods. Their filenames are mirrored
+    // in fabric.mod.json's "jars" array, which is how Fabric Loader discovers
+    // and loads nested mods.
+    into("META-INF/jars") {
+        from("lib") {
+            include "sodium-fabric-0.8.14+mc1.21.11.jar"
+            include "sodium-extra-fabric-0.9.4+mc1.21.11.jar"
+            include "iris-fabric-1.10.8+mc1.21.11.jar"
+            include "lithium-fabric-*.jar"
+        }
+    }
+
+    // Avoid duplicating META-INF files when merging libraries
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+
+    repositories {
+        // Add repositories to publish to here.
+    }
+}
+
+tasks.register('copyJar', Copy) {
+    from remapJar
+    into layout.projectDirectory.dir('out')
+}
+
+remapJar.finalizedBy copyJar

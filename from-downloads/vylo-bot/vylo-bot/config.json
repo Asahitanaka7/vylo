@@ -1,0 +1,114 @@
+{
+  "guild_id": 1560643590080696390,
+
+  "founder_user_ids": [],
+
+  "staff_roles": {
+    "support": ["Support Team"],
+    "moderator": ["Moderator"],
+    "head_moderator": ["Head Moderator"],
+    "administrator": ["Administrator"],
+    "co_owner": ["Co-Owner"],
+    "owner": ["Owner"],
+    "founder": ["Founder"]
+  },
+
+  "member_roles": ["Member", "Verified Member"],
+
+  "dept_roles": {
+    "creator": ["Creator Manager"],
+    "event": ["Event Manager"],
+    "esports": ["Esports Manager"]
+  },
+
+  "tier_roles": {
+    "lite": ["VYLO Lite"],
+    "studio": ["VYLO Studio"],
+    "private": ["VYLO Private"],
+    "elite": ["VYLO Elite"]
+  },
+
+  "creator_role": "Creator",
+
+  "ping_roles": {
+    "news": "News Ping",
+    "event": "Event Ping",
+    "giveaway": "Giveaway Ping"
+  },
+
+  "giveable_roles": [
+    "Creator", "Esports Player", "SMP Player", "Early Supporter", "Partner",
+    "VYLO Lite", "VYLO Studio", "VYLO Private", "VYLO Elite"
+  ],
+
+  "dept_giveable": {
+    "creator": ["Creator"],
+    "esports": ["Esports Player"],
+    "event": []
+  },
+
+  "warn_auto_mute": { "threshold": 3, "minutes": 60 },
+
+  "mute_caps_minutes": { "support": 60, "moderator": 10080, "head_moderator": 40320 },
+
+  "quotes": [
+    "Tip: press Right Shift in-game to open the VYLO menu.",
+    "Found a bug? Use /bugreport and the team will take a look."
+  ],
+
+  "vylo": {
+    "name": "VYLO",
+    "tagline": "A next-generation Minecraft client focused on extreme performance and effortless gameplay.",
+    "version": "v1",
+    "release_date": "",
+    "download_url": "",
+    "website_url": "",
+    "changelog": [
+      "VYLO v1 menu with Client, Crystal, Mace, Misc, Cart, Render, Spear and Sword tabs",
+      "New VYLO logo"
+    ],
+    "features": {
+      "Client": "Main menu, friends, configs and general client settings",
+      "Crystal": "Crystal modules and settings",
+      "Mace": "Mace modules and settings",
+      "Misc": "Miscellaneous utilities",
+      "Cart": "Cart modules and settings",
+      "Render": "Visual and rendering options",
+      "Spear": "Spear modules and settings",
+      "Sword": "Sword modules and settings"
+    },
+    "roadmap": [
+      {
+        "title": "Themes",
+        "status": "Coming soon",
+        "note": "Multiple client themes, starting with the Clove theme."
+      }
+    ],
+    "themes": [
+      {
+        "name": "Clove",
+        "description": "A pink-purple theme.",
+        "status": "Coming soon"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Where can I download VYLO?",
+        "a": "Use the /download command. The link is always kept up to date there."
+      },
+      {
+        "q": "How do I open the VYLO menu in game?",
+        "a": "Press Right Shift to open or close the menu."
+      },
+      {
+        "q": "I found a bug. What do I do?",
+        "a": "Use /bugreport and describe what happened. Screenshots help in the support channel."
+      },
+      {
+        "q": "How do I get support?",
+        "a": "Open a ticket in the support channel and the Support Team will help you."
+      }
+    ],
+    "beta_info": "Beta builds are shared with VYLO Private and Elite members. Details will be posted here when a beta is available."
+  }
+}

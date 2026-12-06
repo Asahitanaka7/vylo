@@ -1,0 +1,56 @@
+node_modules
+dist
+out
+.DS_Store
+*.local
+node_modules
+.pnpm-store
+dist
+out
+.eslintcache
+*.log
+.env
+.claude/*
+.tanstack
+
+# Rust / Tauri build output
+target
+apps/tauri/src-tauri/gen
+
+# Nix build output
+result
+result-*
+
+# Local review notes are not part of the published project documentation.
+.local-notes/
+
+# Credentials and local configuration
+.env*
+.npmrc
+.netrc
+.pypirc
+id_rsa
+id_ed25519
+*.pem
+*.p12
+*.pfx
+*.key
+*.token
+*.secret
+*credentials*
+*password*
+
+# Generated output and caches
+**/node_modules/
+**/target/
+**/dist/
+**/out/
+**/coverage/
+**/.cache/
+**/.vite/
+**/.turbo/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+package-files/

@@ -1,0 +1,23 @@
+{
+  "id": "dark",
+  "name": "VLYO Graphite",
+  "author": "VLYO",
+  "version": "1.0.0",
+  "colors": {
+    "bg-base":        "#10161c",
+    "bg-surface":     "#171f27",
+    "bg-overlay":     "#1c252e",
+    "bg-hover":       "#293640",
+    "text-primary":   "#e8edf2",
+    "text-secondary": "#b0bbc5",
+    "text-muted":     "#82909b",
+    "accent":         "#82a6d9",
+    "accent-hover":   "#9ab8e0",
+    "accent-fg":      "#111922",
+    "success":        "#82b49a",
+    "warning":        "#c9a979",
+    "error":          "#cf8585",
+    "border":         "#2a3742",
+    "radius":         "8px"
+  }
+}

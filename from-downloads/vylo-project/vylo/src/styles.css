@@ -1,0 +1,306 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@font-face {
+  font-family: "Product Sans";
+  src: url("/__l5e/assets-v1/e0c68a93-8987-4872-8a79-c00a76e3f921/product_sans_regular.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@theme inline {
+  --font-display: "Product Sans", -apple-system, "SF Pro Display", sans-serif;
+  --font-sans: "Product Sans", -apple-system, "SF Pro Text", sans-serif;
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-brand-3: var(--brand-3);
+  --color-brand-4: var(--brand-4);
+}
+
+:root {
+  --radius: 1rem;
+  /* Deep midnight-plum canvas with warm, glowing brand accents */
+  --background: oklch(0.135 0.028 285);
+  --foreground: oklch(0.97 0.012 60);
+  --surface: oklch(0.165 0.034 288);
+  --surface-2: oklch(0.205 0.042 290);
+  --card: oklch(0.17 0.034 288);
+  --card-foreground: oklch(0.97 0.012 60);
+  --popover: oklch(0.17 0.034 288);
+  --popover-foreground: oklch(0.97 0.012 60);
+  --primary: oklch(0.7 0.22 5);
+  --primary-foreground: oklch(0.99 0.005 60);
+  --secondary: oklch(0.23 0.045 290);
+  --secondary-foreground: oklch(0.97 0.012 60);
+  --muted: oklch(0.21 0.04 290);
+  --muted-foreground: oklch(0.74 0.035 300);
+  --accent: oklch(0.26 0.07 330);
+  --accent-foreground: oklch(0.97 0.012 60);
+  --destructive: oklch(0.64 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.85 0.06 320 / 11%);
+  --input: oklch(0.85 0.06 320 / 14%);
+  --ring: oklch(0.7 0.22 5);
+  --chart-1: oklch(0.78 0.17 55);
+  --chart-2: oklch(0.76 0.17 155);
+  --chart-3: oklch(0.84 0.16 85);
+  --chart-4: oklch(0.68 0.24 5);
+  --chart-5: oklch(0.64 0.2 275);
+  --sidebar: oklch(0.15 0.03 288);
+  --sidebar-foreground: oklch(0.97 0.012 60);
+  --sidebar-primary: oklch(0.7 0.22 5);
+  --sidebar-primary-foreground: oklch(0.99 0.005 60);
+  --sidebar-accent: oklch(0.23 0.045 290);
+  --sidebar-accent-foreground: oklch(0.97 0.012 60);
+  --sidebar-border: oklch(0.85 0.06 320 / 11%);
+  --sidebar-ring: oklch(0.7 0.22 5);
+
+  /* Signature sunset gradient: amber -> coral -> hot pink -> electric blue */
+  --brand: oklch(0.78 0.17 55);
+  --brand-2: oklch(0.68 0.25 5);
+  --brand-3: oklch(0.62 0.23 275);
+  --brand-4: oklch(0.7 0.16 235);
+  --gradient-brand: linear-gradient(100deg, var(--brand) 0%, var(--brand-2) 45%, var(--brand-3) 80%, var(--brand-4) 100%);
+  --gradient-aurora:
+    radial-gradient(55% 60% at 25% 45%, color-mix(in oklab, var(--brand) 75%, transparent), transparent 70%),
+    radial-gradient(50% 60% at 52% 50%, color-mix(in oklab, var(--brand-2) 80%, transparent), transparent 70%),
+    radial-gradient(45% 55% at 78% 55%, color-mix(in oklab, var(--brand-3) 85%, transparent), transparent 70%),
+    radial-gradient(35% 45% at 92% 40%, color-mix(in oklab, var(--brand-4) 70%, transparent), transparent 70%);
+  --gradient-page:
+    radial-gradient(1200px 600px at 50% -10%, color-mix(in oklab, var(--brand-2) 18%, transparent), transparent 70%),
+    radial-gradient(900px 500px at 100% 30%, color-mix(in oklab, var(--brand-3) 12%, transparent), transparent 70%),
+    radial-gradient(800px 500px at 0% 60%, color-mix(in oklab, var(--brand) 8%, transparent), transparent 70%);
+  --gradient-card: linear-gradient(160deg, color-mix(in oklab, var(--surface-2) 90%, var(--brand-2)) 0%, var(--card) 55%);
+  --gradient-chip: linear-gradient(135deg, color-mix(in oklab, var(--brand) 28%, transparent), color-mix(in oklab, var(--brand-3) 28%, transparent));
+  --overlay: linear-gradient(180deg, oklch(0.12 0.03 285 / 55%) 0%, oklch(0.12 0.03 285 / 35%) 45%, oklch(0.12 0.03 285) 100%);
+  --shadow-glow: 0 12px 44px -12px color-mix(in oklab, var(--brand-2) 65%, transparent);
+  --shadow-glow-lg: 0 20px 70px -15px color-mix(in oklab, var(--brand-2) 55%, transparent), 0 8px 30px -10px color-mix(in oklab, var(--brand-3) 45%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  /* Page glow lives on a fixed layer: background-attachment: fixed repaints on every scroll on Android. */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image: var(--gradient-page);
+  }
+  a, button { touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background-color: var(--color-background);
+    overflow-x: clip;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.025em; }
+}
+
+@utility bg-overlay { background: var(--overlay); }
+@utility shadow-glow { box-shadow: var(--shadow-glow); }
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+@utility grid-lines {
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes drift { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .8; } 100% { transform: translateY(-120px); opacity: 0; } }
+@utility animate-rise { animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+@utility animate-drift { animation: drift 7s linear infinite; }
+
+@utility glass {
+  background: color-mix(in oklab, var(--surface) 62%, transparent);
+  @apply backdrop-blur-2xl backdrop-saturate-180;
+  border: 1px solid color-mix(in oklab, var(--brand-2) 18%, oklch(1 0 0 / 8%));
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 7%), 0 20px 60px -20px oklch(0.05 0.03 285 / 70%);
+}
+@utility lift {
+  transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s, border-color .4s, background-color .4s;
+  @media (hover: hover) { &:hover { transform: translateY(-6px) scale(1.01); border-color: color-mix(in oklab, var(--brand-2) 45%, transparent); box-shadow: 0 30px 60px -25px oklch(0.05 0.03 285 / 80%), var(--shadow-glow); } }
+}
+@utility text-gradient {
+  background: linear-gradient(180deg, var(--foreground) 30%, color-mix(in oklab, var(--foreground) 45%, transparent));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@keyframes blob { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-30px) scale(1.15); } }
+@utility animate-blob { animation: blob 14s ease-in-out infinite; }
+@utility reveal {
+  animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 25%;
+}
+
+@utility bg-aurora { background: var(--gradient-aurora); }
+@utility text-brand-gradient {
+  background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@utility bg-brand-gradient { background: var(--gradient-brand); }
+@utility dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--brand-2) 22%, oklch(1 0 0 / 6%)) 1px, transparent 1px); background-size: 22px 22px;
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+@utility animate-marquee { animation: marquee 40s linear infinite; }
+
+/* Minecraft scene imagery (live wallpaper + image tiles) */
+:root {
+  --scene-fade: linear-gradient(180deg, color-mix(in oklab, var(--background) 55%, transparent) 0%, color-mix(in oklab, var(--background) 30%, transparent) 35%, color-mix(in oklab, var(--background) 55%, transparent) 75%, color-mix(in oklab, var(--background) 80%, transparent) 100%);
+  --scene-vignette: radial-gradient(ellipse at center, transparent 40%, color-mix(in oklab, var(--background) 80%, transparent) 100%);
+  --tile-shade: linear-gradient(180deg, oklch(0.1 0.03 285 / 20%) 0%, oklch(0.1 0.03 285 / 45%) 55%, oklch(0.1 0.03 285 / 80%) 100%);
+  --scene-text-shadow: 0 2px 18px oklch(0.08 0.03 285 / 75%), 0 1px 2px oklch(0.08 0.03 285 / 60%);
+}
+@keyframes kenburns {
+  0% { transform: scale(1.08) translate3d(0, 0, 0); }
+  50% { transform: scale(1.16) translate3d(-1.5%, -1%, 0); }
+  100% { transform: scale(1.1) translate3d(1.5%, 0.5%, 0); }
+}
+@keyframes ember {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: .9; }
+  100% { transform: translate3d(30px, -320px, 0); opacity: 0; }
+}
+@utility animate-kenburns { animation: kenburns 38s ease-in-out infinite alternate; will-change: transform; }
+@utility animate-ember { animation: ember 9s linear infinite; }
+@utility bg-scene-fade { background: var(--scene-fade); }
+@utility bg-scene-vignette { background: var(--scene-vignette); }
+@utility bg-tile-shade { background: var(--tile-shade); }
+@utility text-scene { text-shadow: var(--scene-text-shadow); }
+@utility drop-scene { filter: drop-shadow(0 4px 24px oklch(0.08 0.03 285 / 70%)); }
+@utility mask-fade-b { mask-image: linear-gradient(to bottom, black 55%, transparent 100%); }
+@utility ember-dot {
+  background: radial-gradient(circle, var(--brand) 0%, color-mix(in oklab, var(--brand-2) 60%, transparent) 45%, transparent 70%);
+  border-radius: 9999px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns, .animate-ember { animation: none; }
+}
+
+/* Premium gradient button */
+@keyframes sheen { to { background-position: 200% 50%; } }
+@utility btn-brand {
+  background-image: linear-gradient(100deg, var(--brand) 0%, var(--brand-2) 35%, var(--brand-3) 70%, var(--brand) 100%);
+  background-size: 200% 100%;
+  color: var(--primary-foreground);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 25%), var(--shadow-glow);
+  transition: background-position .8s ease, box-shadow .4s, transform .2s;
+  &:hover { background-position: 100% 50%; box-shadow: inset 0 1px 0 oklch(1 0 0 / 25%), var(--shadow-glow-lg); }
+}
+/* Soft tinted ghost button */
+@utility btn-soft {
+  background: color-mix(in oklab, var(--surface-2) 70%, transparent);
+  border: 1px solid color-mix(in oklab, var(--brand-2) 22%, var(--border));
+  transition: background-color .3s, border-color .3s;
+  &:hover { background: color-mix(in oklab, var(--brand-2) 14%, var(--surface-2)); border-color: color-mix(in oklab, var(--brand-2) 45%, transparent); }
+}
+/* Gradient-tinted icon tile */
+@utility icon-chip {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--foreground) 9%, var(--surface-2)), var(--surface-2));
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  color: var(--foreground);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 8%), 0 6px 16px -8px oklch(0.05 0.03 285 / 80%);
+}
+/* Shape-following glow for the bare logo (no box behind it) */
+@utility logo-glow { filter: drop-shadow(0 2px 10px oklch(0.7 0.2 320 / 45%)); }
+@utility logo-glow-lg { filter: drop-shadow(0 0 28px oklch(0.72 0.2 320 / 55%)) drop-shadow(0 0 70px oklch(0.6 0.22 295 / 35%)); }
+/* Card with a subtle warm gradient wash */
+@utility bg-card-premium { background: var(--gradient-card); }
+/* 1px gradient border ring (use on a relative element) */
+@utility ring-brand {
+  position: relative;
+  &::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: var(--gradient-brand);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+  }
+}
+
+/* Looping colour flow for big "VYLO" words — seamless because the gradient starts and ends on the same colour */
+@keyframes vlyo-flow { to { background-position: 300% 50%; } }
+@utility text-vlyo-flow {
+  background-image: linear-gradient(100deg, var(--brand) 0%, var(--brand-2) 17%, var(--brand-3) 33%, var(--brand-4) 50%, var(--brand-3) 67%, var(--brand-2) 83%, var(--brand) 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: vlyo-flow 6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .text-vlyo-flow { animation: none; } }
+
+/* Feature tiles (image-free version of the launcher tiles) */
+@keyframes bar-pulse { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1); } }
+@utility animate-bar { animation: bar-pulse 1.8s ease-in-out infinite; transform-origin: bottom; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@utility animate-spin-slow { animation: spin-slow 14s linear infinite; }
+@utility bg-feature-tile {
+  background:
+    radial-gradient(70% 55% at 50% 0%, color-mix(in oklab, var(--tile-accent, var(--brand-2)) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in oklab, var(--surface-2) 85%, transparent), var(--card));
+}
+@media (prefers-reduced-motion: reduce) { .animate-bar, .animate-spin-slow { animation: none; } }
